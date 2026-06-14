@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Pulse VR Manchester</title>
+  <!-- basic meta stuff for SEO -->
+  <meta name="description" content="About Pulse VR Manchester — founded with the vision of making professional-grade VR gaming available to everyone.">
+  <meta name="keywords" content="about Pulse VR, VR gaming centre Manchester, Pulse VR story">
+  <meta name="author" content="Ibrahim Abid">
+
+  <!-- google fonts, orbitron for the headings and inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- main.css handles global styles, pages.css is for page-specific stuff -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- custom cursor elements, hidden from screen readers -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <!-- main nav, aria-label helps screen readers identify this -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="Pulse VR — home">PULSE<span>VR</span></a>
+
+        <!-- desktop nav links -->
+        <ul class="nav__links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- this one stands out as a button style CTA -->
+          <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+        </ul>
+
+        <!-- hamburger button for mobile, toggles the side panel -->
+        <button class="nav__hamburger" id="nav-hamburger"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mob-panel">
+          <span></span><span></span><span></span>
+          <span class="nav__hamburger-label">MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- overlay that dims the page when mobile nav is open -->
+  <div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+
+  <!-- mobile nav panel, slides in from the side -->
+  <nav class="mob-panel" id="mob-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="mob-panel__links">
+      <li><a href="index.html">Home <span class="mob-arrow">›</span></a></li>
+      <li><a href="games.html">Games <span class="mob-arrow">›</span></a></li>
+      <li><a href="booking.html">Book <span class="mob-arrow">›</span></a></li>
+      <li><a href="pricing.html">Pricing <span class="mob-arrow">›</span></a></li>
+      <li><a href="accessibility.html">Accessibility <span class="mob-arrow">›</span></a></li>
+      <li><a href="about.html">About <span class="mob-arrow">›</span></a></li>
+      <li><a href="contact.html">Contact <span class="mob-arrow">›</span></a></li>
+      <li><a href="privacy.html">Privacy Policy <span class="mob-arrow">›</span></a></li>
+    </ul>
+    <!-- social links at the bottom of the mobile menu -->
+    <div class="mob-panel__footer">
+      <p class="mob-panel__soc-label">Follow Us</p>
+      <div class="soc-row">
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- top banner with the page title -->
+    <div class="page-header">
+      <div class="container">
+        <h1 class="page-header__title">ABOUT PULSE VR</h1>
+        <p class="page-header__sub">Manchester's premier virtual reality gaming centre</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+
+        <!-- two column layout, text on left and image placeholder on right -->
+        <div class="about-grid">
+
+          <div class="about-text">
+            <h2>THE STORY</h2>
+            <p>
+              Pulse VR was founded in Manchester with one goal: making high-quality virtual
+              reality accessible to everyone — not just those who can afford the hardware at home.
+            </p>
+            <p>
+              Starting with a handful of headsets and a single room, the centre has grown into
+              three dedicated gaming suites with over 50 VR experiences and thousands of visitors
+              through the doors each year.
+            </p>
+            <p>
+              Solo adventurers, school groups, corporate team-building, birthday parties —
+              Pulse VR is built for everyone. The accessibility programme ensures visitors
+              with disabilities get the exact same world-class experience as everyone else.
+            </p>
+            <!-- two CTA buttons, one main action and one secondary -->
+            <div class="about-actions">
+              <a href="booking.html" class="btn btn--primary">Book a Session</a>
+              <a href="contact.html" class="btn btn--outline">Get in Touch</a>
+            </div>
+          </div>
+
+          <!-- placeholder where the venue photo will go -->
+          <div class="about-visual" aria-label="Pulse VR venue — image coming soon">
+            <span class="about-visual__icon" aria-hidden="true">🥽</span>
+            <span class="about-visual__label">VENUE PHOTO</span>
+          </div>
+
+        </div>
+
+        <!-- team section below the story -->
+        <h2 class="about-subheading">THE TEAM</h2>
+        <p class="about-subheading-note">The person behind Pulse VR</p>
+
+        <!-- single team card for the founder -->
+        <div class="team-card">
+          <div class="team-card__avatar" aria-hidden="true">👤</div>
+          <h3 class="team-card__name">IBRAHIM ABID</h3>
+          <p class="team-card__role">Founder &amp; Owner</p>
+          <p class="team-card__bio">
+            Founded Pulse VR with the vision of making professional-grade VR gaming
+            available to everyone in Manchester.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <!-- footer split into 4 columns, logo/about, nav, info, contact -->
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">PULSE VR</div>
+          <p class="footer__about">Manchester's premier virtual reality gaming centre. 50+ experiences for all ages and skill levels. Cheetham Hill, Manchester.</p>
+          <div class="soc-row" style="margin-top:14px">
+            <a href="#" class="soc" aria-label="Facebook">FB</a>
+            <a href="#" class="soc" aria-label="Instagram">IG</a>
+            <a href="#" class="soc" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-heading">Navigate</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Game Library</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-heading">Info</div>
+          <ul class="footer__links">
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <!-- address and contact details -->
+        <div>
+          <div class="footer__col-heading">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:07000000000">0700 000 0000</a></li>
+            <li><a href="mailto:info@pulsevr.co.uk">info@pulsevr.co.uk</a></li>
+            <li><a>60 great ducie St</a></li>
+            <li><a>Cheetham Hill, Manchester, M3 1LT</a></li>
+            <li><a>24/7 open like 00:00-00:00</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- copyright at the bottom -->
+      <div class="footer__bottom">
+        <span>© 2026 Pulse VR Manchester. All rights reserved.</span>
+        <span>BTEC Level 3 Unit 15 — Ibrahim Abid</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- back to top button, appears when you scroll down -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

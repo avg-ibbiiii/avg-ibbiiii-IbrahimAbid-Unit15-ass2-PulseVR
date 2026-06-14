@@ -1,0 +1,141 @@
+/* =============================================================
+   PULSE VR — games.css
+   Styles for the game library page (games.html):
+   library header, filter bar, grid, and empty state.
+   ============================================================= */
+
+
+/* ---------------------------------------------------------------
+   LIBRARY PAGE HEADER
+   --------------------------------------------------------------- */
+.lib-header {
+  padding: 52px 0 30px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+.lib-header__title {
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.lib-header__sub {
+  font-size: 0.95rem;
+  color: var(--grey);
+}
+
+
+/* ---------------------------------------------------------------
+   FILTER BAR
+   --------------------------------------------------------------- */
+.filter-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.filter-bar__label {
+  font-family: var(--font-sub);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Custom styled select dropdowns */
+.filter-bar__select {
+  background: var(--bg3);
+  border: 1px solid rgba(155, 89, 182, 0.28);
+  border-radius: 4px;
+  color: var(--white);
+  font-family: var(--font-sub);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 8px 30px 8px 11px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239B59B6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  transition: border-color 0.15s;
+  min-height: 44px;
+  flex: 1;
+  min-width: 130px;
+}
+.filter-bar__select:focus {
+  border-color: var(--purple);
+  outline: none;
+}
+
+/* "Showing X of 12" count — pushed to the right */
+.filter-bar__count {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------------
+   LIBRARY GRID
+   --------------------------------------------------------------- */
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* Cards hidden by the filter JS */
+.lib-grid .game-card.is-hidden { display: none; }
+
+
+/* ---------------------------------------------------------------
+   EMPTY STATE (no filter results)
+   --------------------------------------------------------------- */
+.filter-empty {
+  display: none;
+  text-align: center;
+  padding: 70px 0;
+  color: var(--muted);
+}
+.filter-empty.is-visible { display: block; }
+.filter-empty__icon { font-size: 2rem; margin-bottom: 10px; }
+
+
+/* ---------------------------------------------------------------
+   RESULTS COUNT (below grid, sr-friendly)
+   --------------------------------------------------------------- */
+.lib-count {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 20px;
+}
+
+
+/* ---------------------------------------------------------------
+   RESPONSIVE — GAMES
+   --------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .lib-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .lib-header { padding: 32px 0 20px; }
+  .lib-grid { grid-template-columns: 1fr; }
+  .filter-bar { padding: 12px 14px; gap: 10px; }
+  .filter-bar__label { width: 100%; }
+  .filter-bar__count { margin-left: 0; }
+}

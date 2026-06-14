@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing &amp; Membership | Pulse VR Manchester</title>
+  <!-- meta for SEO -->
+  <meta name="description" content="View Pulse VR session prices and membership options. Choose between pay-as-you-go or a monthly membership for regular players.">
+  <meta name="keywords" content="VR gaming prices, VR membership, Pulse VR cost, virtual reality centre prices Manchester">
+  <meta name="author" content="Ibrahim Abid">
+
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- pricing.css handles the cards and toggle, main.css for shared stuff -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pricing.css">
+</head>
+<body>
+
+  <!-- custom cursor and particle background -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="Pulse VR — home">PULSE<span>VR</span></a>
+        <ul class="nav__links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- CTA button in the nav -->
+          <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+        </ul>
+        <!-- hamburger for mobile -->
+        <button class="nav__hamburger" id="nav-hamburger"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mob-panel">
+          <span></span><span></span><span></span>
+          <span class="nav__hamburger-label">MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- overlay behind mobile nav -->
+  <div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+  <nav class="mob-panel" id="mob-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="mob-panel__links">
+      <li><a href="index.html">Home <span class="mob-arrow">›</span></a></li>
+      <li><a href="games.html">Games <span class="mob-arrow">›</span></a></li>
+      <li><a href="booking.html">Book <span class="mob-arrow">›</span></a></li>
+      <li><a href="pricing.html">Pricing <span class="mob-arrow">›</span></a></li>
+      <li><a href="accessibility.html">Accessibility <span class="mob-arrow">›</span></a></li>
+      <li><a href="about.html">About <span class="mob-arrow">›</span></a></li>
+      <li><a href="contact.html">Contact <span class="mob-arrow">›</span></a></li>
+      <li><a href="privacy.html">Privacy Policy <span class="mob-arrow">›</span></a></li>
+    </ul>
+    <div class="mob-panel__footer">
+      <p class="mob-panel__soc-label">Follow Us</p>
+      <div class="soc-row">
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- page banner -->
+    <div class="pricing-header">
+      <div class="container">
+        <h1 class="pricing-header__title">PRICING &amp; MEMBERSHIP</h1>
+        <p class="pricing-header__sub">Flexible options for every type of gamer</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+
+        <!-- toggle between session prices and membership, pricing.js handles which panel shows -->
+        <div class="pricing-toggle">
+          <div class="pricing-toggle__inner" role="group" aria-label="Switch between session prices and membership plans">
+            <button class="pricing-toggle__btn is-active" id="t-sess"
+                    onclick="showPricing('sess')" type="button"
+                    aria-pressed="true">Session Prices</button>
+            <button class="pricing-toggle__btn" id="t-memb"
+                    onclick="showPricing('memb')" type="button"
+                    aria-pressed="false">Membership</button>
+          </div>
+        </div>
+
+        <!-- session prices panel, shown by default -->
+        <div class="pricing-panel is-active" id="ps-sess">
+
+          <div class="pricing-grid">
+
+            <div class="pricing-card">
+              <div class="pricing-card__head">
+                <div class="pricing-card__name">Solo Session</div>
+                <div class="pricing-card__price">
+                  <sup>£</sup>18 <sub>/ session</sub>
+                </div>
+              </div>
+              <div class="pricing-card__body">
+                <ul class="pricing-card__features">
+                  <li>45 minutes VR time</li>
+                  <li>1 game included</li>
+                  <li>Equipment included</li>
+                  <li>Great for beginners</li>
+                  <li>Walk-in or pre-book</li>
+                </ul>
+                <a href="booking.html" class="btn btn--primary btn--full">Book Now</a>
+              </div>
+            </div>
+
+            <!-- middle card is highlighted as the most popular option -->
+            <div class="pricing-card pricing-card--featured">
+              <div class="pricing-card__badge">MOST POPULAR</div>
+              <div class="pricing-card__head">
+                <div class="pricing-card__name">Group Session</div>
+                <div class="pricing-card__price">
+                  <sup>£</sup>14 <sub>/ person</sub>
+                </div>
+              </div>
+              <div class="pricing-card__body">
+                <ul class="pricing-card__features">
+                  <li>45 minutes VR time</li>
+                  <li>Up to 6 players</li>
+                  <li>Any game you want</li>
+                  <li>Equipment included</li>
+                  <li>Minimum 4 people</li>
+                </ul>
+                <a href="booking.html" class="btn btn--primary btn--full">Book Now</a>
+              </div>
+            </div>
+
+            <div class="pricing-card">
+              <div class="pricing-card__head">
+                <div class="pricing-card__name">Private Hire</div>
+                <div class="pricing-card__price">
+                  <sup>£</sup>120 <sub>flat rate</sub>
+                </div>
+              </div>
+              <div class="pricing-card__body">
+                <ul class="pricing-card__features">
+                  <li>2 full hours</li>
+                  <li>Up to 10 players</li>
+                  <li>All games available</li>
+                  <li>Dedicated host</li>
+                  <li>Perfect for parties &amp; events</li>
+                </ul>
+                <a href="booking.html" class="btn btn--primary btn--full">Book Now</a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- comparison table so people can see the differences at a glance -->
+          <div class="compare-wrap">
+            <div class="compare-heading">Compare Plans</div>
+            <table class="compare-table" aria-label="Session plan comparison">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Solo</th>
+                  <th scope="col">Group</th>
+                  <th scope="col">Private</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Duration</td>      <td class="value">45 min</td> <td class="value">45 min</td> <td class="value">2 hours</td></tr>
+                <tr><td>Max Players</td>   <td class="value">1</td>      <td class="value">6</td>      <td class="value">10</td></tr>
+                <tr><td>Game Choice</td>   <td class="tick">✓</td>       <td class="tick">✓</td>       <td class="tick">✓ All</td></tr>
+                <tr><td>Equipment</td>     <td class="tick">✓</td>       <td class="tick">✓</td>       <td class="tick">✓</td></tr>
+                <tr><td>Dedicated Host</td><td class="cross">✗</td>      <td class="cross">✗</td>      <td class="tick">✓</td></tr>
+                <tr><td>Custom Music</td>  <td class="cross">✗</td>      <td class="cross">✗</td>      <td class="tick">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+
+        <!-- membership panel, hidden until you click the toggle -->
+        <div class="pricing-panel" id="ps-memb">
+
+          <div class="pricing-grid">
+
+            <div class="pricing-card">
+              <div class="pricing-card__head">
+                <div class="pricing-card__name">Explorer</div>
+                <div class="pricing-card__price">
+                  <sup>£</sup>29 <sub>/ month</sub>
+                </div>
+              </div>
+              <div class="pricing-card__body">
+                <ul class="pricing-card__features">
+                  <li>2 solo sessions per month</li>
+                  <li>10% off extra sessions</li>
+                  <li>Member newsletter</li>
+                  <li>Priority booking</li>
+                </ul>
+                <a href="contact.html" class="btn btn--primary btn--full">Enquire</a>
+              </div>
+            </div>
+
+            <!-- middle membership tier, best value badge -->
+            <div class="pricing-card pricing-card--featured">
+              <div class="pricing-card__badge">BEST VALUE</div>
+              <div class="pricing-card__head">
+                <div class="pricing-card__name">Adventurer</div>
+                <div class="pricing-card__price">
+                  <sup>£</sup>49 <sub>/ month</sub>
+                </div>
+              </div>
+              <div class="pricing-card__body">
+                <ul class="pricing-card__features">
+                  <li>4 solo sessions per month</li>
+                  <li>20% off group bookings</li>
+                  <li>Early access to new games</li>
+                  <li>Priority booking</li>
+                  <li>Bring a friend free once a month</li>
+                </ul>
+                <a href="contact.html" class="btn btn--primary btn--full">Enquire</a>
+              </div>
+            </div>
+
+            <div class="pricing-card">
+              <div class="pricing-card__head">
+                <div class="pricing-card__name">Elite</div>
+                <div class="pricing-card__price">
+                  <sup>£</sup>79 <sub>/ month</sub>
+                </div>
+              </div>
+              <div class="pricing-card__body">
+                <ul class="pricing-card__features">
+                  <li>Unlimited solo sessions</li>
+                  <li>25% off all extras</li>
+                  <li>VIP event invitations</li>
+                  <li>Free private hire once per quarter</li>
+                </ul>
+                <a href="contact.html" class="btn btn--primary btn--full">Enquire</a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- small note about the contract terms -->
+          <p class="memb-note">Monthly rolling contract — cancel any time. Contact us to sign up.</p>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <!-- 4 column footer -->
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">PULSE VR</div>
+          <p class="footer__about">Manchester's premier virtual reality gaming centre. 50+ experiences for all ages and skill levels. Cheetham Hill, Manchester.</p>
+          <div class="soc-row" style="margin-top:14px">
+            <a href="#" class="soc" aria-label="Facebook">FB</a>
+            <a href="#" class="soc" aria-label="Instagram">IG</a>
+            <a href="#" class="soc" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-heading">Navigate</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Game Library</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-heading">Info</div>
+          <ul class="footer__links">
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <!-- address and contact details -->
+        <div>
+          <div class="footer__col-heading">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:07000000000">0700 000 0000</a></li>
+            <li><a href="mailto:info@pulsevr.co.uk">info@pulsevr.co.uk</a></li>
+            <li><a>60 great ducie St</a></li>
+            <li><a>Cheetham Hill, Manchester, M3 1LT</a></li>
+            <li><a>Mon–Sun 00:00–00:00</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Pulse VR Manchester. All rights reserved.</span>
+        <span>BTEC Level 3 Unit 15 — Ibrahim Abid</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- pricing.js handles the session/membership toggle -->
+  <script src="js/main.js"></script>
+  <script src="js/pricing.js"></script>
+</body>
+</html>

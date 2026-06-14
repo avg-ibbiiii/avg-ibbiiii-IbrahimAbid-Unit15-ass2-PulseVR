@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games | Pulse VR Manchester</title>
+  <!-- meta for SEO -->
+  <meta name="description" content="Explore our full library of VR games and experiences. From action to adventure, there is something for every player.">
+  <meta name="keywords" content="VR games, virtual reality experiences, VR game library, Pulse VR games">
+  <meta name="author" content="Ibrahim Abid">
+
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- games.css handles the card grid and filter stuff -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+
+  <!-- custom cursor and particle background -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="Pulse VR — home">PULSE<span>VR</span></a>
+        <ul class="nav__links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- stands out as a button in the nav -->
+          <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+        </ul>
+        <!-- toggles the mobile panel -->
+        <button class="nav__hamburger" id="nav-hamburger"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mob-panel">
+          <span></span><span></span><span></span>
+          <span class="nav__hamburger-label">MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- dim overlay behind the mobile nav -->
+  <div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+  <nav class="mob-panel" id="mob-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="mob-panel__links">
+      <li><a href="index.html">Home <span class="mob-arrow">›</span></a></li>
+      <li><a href="games.html">Games <span class="mob-arrow">›</span></a></li>
+      <li><a href="booking.html">Book <span class="mob-arrow">›</span></a></li>
+      <li><a href="pricing.html">Pricing <span class="mob-arrow">›</span></a></li>
+      <li><a href="accessibility.html">Accessibility <span class="mob-arrow">›</span></a></li>
+      <li><a href="about.html">About <span class="mob-arrow">›</span></a></li>
+      <li><a href="contact.html">Contact <span class="mob-arrow">›</span></a></li>
+      <li><a href="privacy.html">Privacy Policy <span class="mob-arrow">›</span></a></li>
+    </ul>
+    <div class="mob-panel__footer">
+      <p class="mob-panel__soc-label">Follow Us</p>
+      <div class="soc-row">
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- page title banner -->
+    <div class="lib-header">
+      <div class="container">
+        <h1 class="lib-header__title">GAME LIBRARY</h1>
+        <p class="lib-header__sub">12 VR experiences — filter by genre or age rating</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+
+        <!-- filter dropdowns, games.js listens to changes on these -->
+        <div class="filter-bar" role="search" aria-label="Filter games by genre and age">
+          <span class="filter-bar__label" id="filter-label">Filter:</span>
+
+          <select class="filter-bar__select" id="filter-genre"
+                  aria-label="Filter by genre" aria-labelledby="filter-label">
+            <option value="all">All Genres</option>
+            <option value="action">Action</option>
+            <option value="horror">Horror</option>
+            <option value="racing">Racing</option>
+            <option value="adventure">Adventure</option>
+            <option value="fantasy">Fantasy</option>
+            <option value="sport">Sport</option>
+          </select>
+
+          <select class="filter-bar__select" id="filter-age"
+                  aria-label="Filter by age rating">
+            <option value="all">All Ages</option>
+            <option value="all-ages">All Ages only</option>
+            <option value="12plus">12+ and under</option>
+            <option value="16plus">16+</option>
+          </select>
+
+          <!-- aria-live so screen readers announce when the count changes -->
+          <span class="filter-bar__count" id="filter-count" aria-live="polite">
+            Showing 12 of 12
+          </span>
+        </div>
+
+        <!-- each card has data-genre and data-age so the js can filter them -->
+        <div class="lib-grid" id="lib-grid" aria-label="Game library">
+
+          <article class="game-card" data-genre="action" data-age="12+">
+            <div class="card__image" style="background:linear-gradient(135deg,#04082A,#0E2060)" aria-label="Space Raiders">
+              🚀
+              <span class="card__genre-badge" style="background:rgba(52,152,219,.9);color:#fff">Sci-Fi/Action</span>
+              <span class="card__age-badge">12+</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Space Raiders</h2>
+              <p class="card__desc">Battle alien invaders across five galaxies. Intense multiplayer, up to 6 players.</p>
+              <a href="booking.html?game=Space+Raiders" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card" data-genre="horror" data-age="16+">
+            <div class="card__image" style="background:linear-gradient(135deg,#1A0303,#500A0A)" aria-label="Dead Zone VR">
+              💀
+              <span class="card__genre-badge" style="background:rgba(192,57,43,.9);color:#fff">Horror</span>
+              <span class="card__age-badge">16+</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Dead Zone VR</h2>
+              <p class="card__desc">Survive the night in an abandoned hospital overrun by the undead.</p>
+              <a href="booking.html?game=Dead+Zone+VR" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <!-- all ages games are good for groups and first timers -->
+          <article class="game-card" data-genre="racing" data-age="all-ages">
+            <div class="card__image" style="background:linear-gradient(135deg,#2A1000,#703000)" aria-label="Turbo Drive">
+              🏎️
+              <span class="card__genre-badge" style="background:rgba(230,126,34,.9);color:#fff">Racing</span>
+              <span class="card__age-badge">All Ages</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Turbo Drive</h2>
+              <p class="card__desc">High-speed racing across futuristic tracks. Great for groups and first-timers.</p>
+              <a href="booking.html?game=Turbo+Drive" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card" data-genre="fantasy" data-age="all-ages">
+            <div class="card__image" style="background:linear-gradient(135deg,#1A0830,#4A1A7A)" aria-label="Fantasy Quest">
+              🧙
+              <span class="card__genre-badge" style="background:rgba(142,68,173,.9);color:#fff">Fantasy</span>
+              <span class="card__age-badge">All Ages</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Fantasy Quest</h2>
+              <p class="card__desc">Epic quest through enchanted lands filled with magic, dragons and mystery.</p>
+              <a href="booking.html?game=Fantasy+Quest" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card" data-genre="adventure" data-age="all-ages">
+            <div class="card__image" style="background:linear-gradient(135deg,#001E3C,#003A6A)" aria-label="Ocean Deep">
+              🐙
+              <span class="card__genre-badge" style="background:rgba(26,188,156,.9);color:#042E22">Adventure</span>
+              <span class="card__age-badge">All Ages</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Ocean Deep</h2>
+              <p class="card__desc">Dive into the ocean depths and discover extraordinary creatures of the abyss.</p>
+              <a href="booking.html?game=Ocean+Deep" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card" data-genre="sport" data-age="12+">
+            <div class="card__image" style="background:linear-gradient(135deg,#1A1A1A,#3A3A3A)" aria-label="Time Breach">
+              ⏱️
+              <span class="card__genre-badge" style="background:rgba(127,140,141,.9);color:#fff">Sport</span>
+              <span class="card__age-badge">12+</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Time Breach</h2>
+              <p class="card__desc">Race against the clock in this multi-sport arena challenge. Compete for the group high score.</p>
+              <a href="booking.html?game=Time+Breach" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card" data-genre="action" data-age="12+">
+            <div class="card__image" style="background:linear-gradient(135deg,#0A1A00,#203A00)" aria-label="Jungle Strike">
+              🌿
+              <span class="card__genre-badge" style="background:rgba(39,174,96,.9);color:#fff">Action</span>
+              <span class="card__age-badge">12+</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Jungle Strike</h2>
+              <p class="card__desc">Navigate dense jungle terrain and outwit enemy forces in this tactical shooter.</p>
+              <a href="booking.html?game=Jungle+Strike" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <!-- second horror game, also 16+ -->
+          <article class="game-card" data-genre="horror" data-age="16+">
+            <div class="card__image" style="background:linear-gradient(135deg,#1A0A00,#3A1500)" aria-label="The Haunt">
+              👻
+              <span class="card__genre-badge" style="background:rgba(192,57,43,.9);color:#fff">Horror</span>
+              <span class="card__age-badge">16+</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">The Haunt</h2>
+              <p class="card__desc">Investigate a Victorian mansion where the walls breathe and shadows have a life of their own.</p>
+              <a href="booking.html?game=The+Haunt" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card" data-genre="adventure" data-age="all-ages">
+            <div class="card__image" style="background:linear-gradient(135deg,#001A1A,#003030)" aria-label="Arctic Expedition">
+              🏔️
+              <span class="card__genre-badge" style="background:rgba(26,188,156,.9);color:#042E22">Adventure</span>
+              <span class="card__age-badge">All Ages</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Arctic Expedition</h2>
+              <p class="card__desc">Brave sub-zero conditions and solve puzzles to reach the hidden research station.</p>
+              <a href="booking.html?game=Arctic+Expedition" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card" data-genre="racing" data-age="all-ages">
+            <div class="card__image" style="background:linear-gradient(135deg,#1A0A1A,#4A1A4A)" aria-label="Gravity GP">
+              🛸
+              <span class="card__genre-badge" style="background:rgba(230,126,34,.9);color:#fff">Racing</span>
+              <span class="card__age-badge">All Ages</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Gravity GP</h2>
+              <p class="card__desc">Zero-gravity anti-grav racing on spectacular alien circuits.</p>
+              <a href="booking.html?game=Gravity+GP" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card" data-genre="fantasy" data-age="12+">
+            <div class="card__image" style="background:linear-gradient(135deg,#0A0A1A,#1A1A3A)" aria-label="Dragon Realm">
+              🐉
+              <span class="card__genre-badge" style="background:rgba(142,68,173,.9);color:#fff">Fantasy</span>
+              <span class="card__age-badge">12+</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Dragon Realm</h2>
+              <p class="card__desc">Mount a dragon and defend your kingdom in this breathtaking aerial battle.</p>
+              <a href="booking.html?game=Dragon+Realm" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <!-- last card, sport and all ages -->
+          <article class="game-card" data-genre="sport" data-age="all-ages">
+            <div class="card__image" style="background:linear-gradient(135deg,#001A10,#003020)" aria-label="Stadium Rush">
+              ⚽
+              <span class="card__genre-badge" style="background:rgba(127,140,141,.9);color:#fff">Sport</span>
+              <span class="card__age-badge">All Ages</span>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Stadium Rush</h2>
+              <p class="card__desc">Football, tennis, basketball and more in spectacular virtual arenas.</p>
+              <a href="booking.html?game=Stadium+Rush" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+        </div><!-- /lib-grid -->
+
+        <!-- only shows up if the filter combo returns no results -->
+        <div class="filter-empty" id="filter-empty" aria-live="polite">
+          <div class="filter-empty__icon" aria-hidden="true">🔍</div>
+          <p>Nothing matches those filters — try a different combination.</p>
+        </div>
+
+        <!-- this count updates live as you filter -->
+        <p class="lib-count" id="lib-count" aria-live="polite">Showing 12 of 12 experiences</p>
+
+      </div>
+    </div>
+
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <!-- 4 column footer -->
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">PULSE VR</div>
+          <p class="footer__about">Manchester's premier virtual reality gaming centre. 50+ experiences for all ages and skill levels. Northern Quarter, Manchester.</p>
+          <div class="soc-row" style="margin-top:14px">
+            <a href="#" class="soc" aria-label="Facebook">FB</a>
+            <a href="#" class="soc" aria-label="Instagram">IG</a>
+            <a href="#" class="soc" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-heading">Navigate</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Game Library</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-heading">Info</div>
+          <ul class="footer__links">
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <!-- contact column -->
+        <div>
+          <div class="footer__col-heading">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:07000000000">0700 000 0000</a></li>
+            <li><a href="mailto:info@pulsevr.co.uk">vrwebsiteibbi.co.uk</a></li>
+            <li><a>Manchester College City Campus</a></li>
+            <li><a>M3 1LT</a></li>
+            <li><a>Mon–Sun 00:00–00:00</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Pulse VR Manchester. All rights reserved.</span>
+        <span>BTEC Level 3 Unit 15 — Ibrahim Abid</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- games.js handles the filter logic -->
+  <script src="js/main.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Pulse VR Manchester</title>
+  <!-- basic meta stuff for SEO -->
+  <meta name="description" content="Get in touch with Pulse VR Manchester. Visit us in Cheetham Hill, call, or send a message online.">
+  <meta name="keywords" content="contact Pulse VR, VR centre Manchester address, Pulse VR phone, get in touch">
+  <meta name="author" content="Ibrahim Abid">
+
+  <!-- google fonts - orbitron for the headings, inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- linking the stylesheets, booking.css is reused here just for the form field styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+  <!-- cursor elements - the JS in main.js moves these around with the mouse -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <!-- logo links back to home -->
+        <a href="index.html" class="nav__logo" aria-label="Pulse VR — home">PULSE<span>VR</span></a>
+
+        <!-- main nav links, contact is the current page -->
+        <ul class="nav__links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+        </ul>
+
+        <!-- hamburger button, only shows on mobile -->
+        <button class="nav__hamburger" id="nav-hamburger"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mob-panel">
+          <span></span><span></span><span></span>
+          <span class="nav__hamburger-label">MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- dark overlay that appears behind the mobile menu when its open -->
+  <div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+
+  <!-- mobile slide-out nav panel -->
+  <nav class="mob-panel" id="mob-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="mob-panel__links">
+      <li><a href="index.html">Home <span class="mob-arrow">›</span></a></li>
+      <li><a href="games.html">Games <span class="mob-arrow">›</span></a></li>
+      <li><a href="booking.html">Book <span class="mob-arrow">›</span></a></li>
+      <li><a href="pricing.html">Pricing <span class="mob-arrow">›</span></a></li>
+      <li><a href="accessibility.html">Accessibility <span class="mob-arrow">›</span></a></li>
+      <li><a href="about.html">About <span class="mob-arrow">›</span></a></li>
+      <li><a href="contact.html">Contact <span class="mob-arrow">›</span></a></li>
+      <li><a href="privacy.html">Privacy Policy <span class="mob-arrow">›</span></a></li>
+    </ul>
+    <!-- social icons at the bottom of the mobile menu -->
+    <div class="mob-panel__footer">
+      <p class="mob-panel__soc-label">Follow Us</p>
+      <div class="soc-row">
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- page heading section at the top -->
+    <div class="page-header">
+      <div class="container">
+        <h1 class="page-header__title">GET IN TOUCH</h1>
+        <p class="page-header__sub">We're open 24/7 — 00:00 to 00:00 every day</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+
+        <!-- two column layout - left is contact info, right is the form -->
+        <div class="contact-grid">
+
+          <!-- LEFT: contact details -->
+          <div>
+            <div class="contact-col-heading">CONTACT INFORMATION</div>
+
+            <!-- address -->
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">📍</div>
+              <div>
+                <div class="contact-item__heading">Address</div>
+                <div class="contact-item__value">
+                  60 Great Ducie Street<br>Cheetham Hill<br>Manchester, M3 1LT
+                </div>
+              </div>
+            </div>
+
+            <!-- phone number -->
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">📞</div>
+              <div>
+                <div class="contact-item__heading">Phone</div>
+                <div class="contact-item__value">
+                  <a href="tel:07000000000" style="color:var(--white)">0700 000 0000</a>
+                </div>
+                <div class="contact-item__note">Available 24/7, 00:00–00:00</div>
+              </div>
+            </div>
+
+            <!-- email -->
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">✉️</div>
+              <div>
+                <div class="contact-item__heading">Email</div>
+                <div class="contact-item__value">
+                  <a href="mailto:info@pulsevr.co.uk" style="color:var(--teal)">info@pulsevr.co.uk</a>
+                </div>
+                <div class="contact-item__note">We aim to reply within 24 hours</div>
+              </div>
+            </div>
+
+            <!-- opening hours - we're open all day every day -->
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">🕙</div>
+              <div>
+                <div class="contact-item__heading">Opening Hours</div>
+                <div class="contact-item__value">
+                  Monday – Friday: 00:00 – 00:00<br>
+                  Saturday – Sunday: 00:00 – 00:00
+                </div>
+                <div class="contact-item__note">Open 24/7 — last entry 1 hour before close</div>
+              </div>
+            </div>
+
+            <!-- map placeholder - in a real site this would be a google maps embed -->
+            <div class="map-placeholder" role="img" aria-label="Map showing Pulse VR at 60 Great Ducie Street, Cheetham Hill, Manchester">
+              <span style="font-size:1.6rem" aria-hidden="true">🗺️</span>
+              <span>60 Great Ducie Street, Cheetham Hill, Manchester M3 1LT</span>
+              <span style="font-size:0.74rem;color:var(--muted)">Map embed goes here</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: the contact form -->
+          <div>
+            <div class="contact-col-heading">SEND A MESSAGE</div>
+
+            <!-- the form itself, submitContact() handles validation in contact.js -->
+            <div id="cf-form">
+
+              <div class="form-group">
+                <label class="form-label" for="cf-name">Your Name</label>
+                <input type="text" class="form-input" id="cf-name"
+                       placeholder="Full name" autocomplete="name"
+                       aria-required="true" aria-describedby="ef-name">
+                <!-- error message shows if name is left empty -->
+                <span class="form-error" id="ef-name" role="alert">⚠ Please enter your name</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-email">Email Address</label>
+                <input type="email" class="form-input" id="cf-email"
+                       placeholder="your@email.com" autocomplete="email"
+                       aria-required="true" aria-describedby="ef-email">
+                <span class="form-error" id="ef-email" role="alert">⚠ Please enter a valid email address</span>
+              </div>
+
+              <!-- dropdown so users can categorise their message -->
+              <div class="form-group">
+                <label class="form-label" for="cf-subject">Subject</label>
+                <select class="form-select" id="cf-subject"
+                        aria-required="true" aria-describedby="ef-subject">
+                  <option value="">Select a subject...</option>
+                  <option>General Enquiry</option>
+                  <option>Booking Help</option>
+                  <option>Accessibility Request</option>
+                  <option>Group / Corporate Booking</option>
+                  <option>Membership Enquiry</option>
+                  <option>Technical Issue</option>
+                  <option>Other</option>
+                </select>
+                <span class="form-error" id="ef-subject" role="alert">⚠ Please select a subject</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-message">Message</label>
+                <textarea class="form-textarea" id="cf-message"
+                          placeholder="Tell us how we can help..."
+                          rows="5"
+                          aria-required="true" aria-describedby="ef-message"></textarea>
+                <span class="form-error" id="ef-message" role="alert">⚠ Message must be at least 10 characters</span>
+              </div>
+
+              <!-- small privacy note above the submit button -->
+              <div class="privacy-note" role="note" style="margin-bottom:14px">
+                🔒 Messages are only used to respond to your query.
+                See <a href="privacy.html">Privacy Policy</a>.
+              </div>
+
+              <button class="btn btn--primary btn--full" onclick="submitContact()"
+                      type="button">SEND MESSAGE</button>
+
+            </div>
+
+            <!-- this div is hidden by default, contact.js shows it after successful submit -->
+            <div id="cf-success" role="alert" aria-live="polite">
+              <div style="text-align:center;padding:44px 0">
+                <div style="font-size:2.8rem;margin-bottom:14px" aria-hidden="true">✅</div>
+                <h2 style="font-family:var(--font-head);font-size:1rem;letter-spacing:2px;color:var(--white);margin-bottom:8px">
+                  MESSAGE SENT!
+                </h2>
+                <p style="color:var(--grey);font-size:0.88rem">
+                  Thanks for getting in touch. We'll reply to your email within 24 hours.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- brand description column -->
+        <div>
+          <div class="footer__logo">PULSE VR</div>
+          <p class="footer__about">Manchester's premier virtual reality gaming centre. 50+ experiences for all ages and skill levels. Cheetham Hill, Manchester.</p>
+          <div class="soc-row" style="margin-top:14px">
+            <a href="#" class="soc" aria-label="Facebook">FB</a>
+            <a href="#" class="soc" aria-label="Instagram">IG</a>
+            <a href="#" class="soc" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+
+        <!-- nav links repeated in footer for easy access -->
+        <div>
+          <div class="footer__col-heading">Navigate</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Game Library</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-heading">Info</div>
+          <ul class="footer__links">
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- actual contact details in the footer too -->
+        <div>
+          <div class="footer__col-heading">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:07000000000">0700 000 0000</a></li>
+            <li><a href="mailto:info@pulsevr.co.uk">info@pulsevr.co.uk</a></li>
+            <li><a>60 Great Ducie Street</a></li>
+            <li><a>Cheetham Hill, Manchester M3 1LT</a></li>
+            <li><a>Open 24/7 — 00:00–00:00</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- bottom bar with copyright -->
+      <div class="footer__bottom">
+        <span>© 2026 Pulse VR Manchester. All rights reserved.</span>
+        <span>BTEC Level 3 Unit 15 — Ibrahim Abid</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- back to top button, main.js handles showing/hiding this on scroll -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- main.js handles the cursor, particles and hamburger menu -->
+  <!-- contact.js handles the form validation and submission -->
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

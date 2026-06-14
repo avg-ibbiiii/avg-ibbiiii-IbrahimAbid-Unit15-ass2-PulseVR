@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Pulse VR Manchester</title>
+  <!-- basic meta, noindex means search engines wont index this page -->
+  <meta name="description" content="Pulse VR privacy policy — how we collect, use and protect your personal data.">
+  <meta name="author" content="Ibrahim Abid">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- reusing pages.css since this is a simple text page like about -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- custom cursor and particle canvas -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="Pulse VR — home">PULSE<span>VR</span></a>
+        <ul class="nav__links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- book now styled as a button -->
+          <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+        </ul>
+        <!-- hamburger for mobile nav -->
+        <button class="nav__hamburger" id="nav-hamburger"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mob-panel">
+          <span></span><span></span><span></span>
+          <span class="nav__hamburger-label">MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- overlay behind the mobile panel -->
+  <div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+  <nav class="mob-panel" id="mob-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="mob-panel__links">
+      <li><a href="index.html">Home <span class="mob-arrow">›</span></a></li>
+      <li><a href="games.html">Games <span class="mob-arrow">›</span></a></li>
+      <li><a href="booking.html">Book <span class="mob-arrow">›</span></a></li>
+      <li><a href="pricing.html">Pricing <span class="mob-arrow">›</span></a></li>
+      <li><a href="accessibility.html">Accessibility <span class="mob-arrow">›</span></a></li>
+      <li><a href="about.html">About <span class="mob-arrow">›</span></a></li>
+      <li><a href="contact.html">Contact <span class="mob-arrow">›</span></a></li>
+      <li><a href="privacy.html">Privacy Policy <span class="mob-arrow">›</span></a></li>
+    </ul>
+    <div class="mob-panel__footer">
+      <p class="mob-panel__soc-label">Follow Us</p>
+      <div class="soc-row">
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- page banner -->
+    <div class="page-header">
+      <div class="container">
+        <h1 class="page-header__title">PRIVACY POLICY</h1>
+        <p class="page-header__sub">Last updated: January 2026</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <div class="privacy-body">
+
+          <!-- notice at the top to make clear this is a demo site -->
+          <div class="demo-notice" role="note">
+            <span aria-hidden="true">ℹ️</span>
+            <strong>Note:</strong> This is a demonstration website created as part of a BTEC Level 3
+            Computing assignment. No real data is collected or stored.
+          </div>
+
+          <h2>1. Who We Are</h2>
+          <p>
+            Pulse VR Manchester is a fictional virtual reality gaming centre used for educational
+            purposes. In a real deployment, this section would identify the data controller by
+            name, registered address, and ICO registration number.
+          </p>
+
+          <!-- covering what info the site would collect if it were real -->
+          <h2>2. What Data We Collect</h2>
+          <p>When you use this website, we may collect the following information:</p>
+          <ul>
+            <li>Name and email address (from the booking and contact forms)</li>
+            <li>Phone number (optional, from the booking form)</li>
+            <li>Special requirements you choose to share (e.g. accessibility needs)</li>
+          </ul>
+          <p>
+            We do not collect payment information on this site. In a real deployment, all
+            payment processing would be handled by a certified third-party provider (e.g. Stripe).
+          </p>
+
+          <h2>3. How We Use Your Data</h2>
+          <p>
+            The information you provide is used only for the following purposes:
+          </p>
+          <ul>
+            <li>Processing and confirming your VR session booking</li>
+            <li>Responding to messages sent through the contact form</li>
+            <li>Providing any accessibility accommodations you have requested</li>
+          </ul>
+          <p>
+            We do not sell, rent, or share your data with third parties for marketing purposes.
+          </p>
+
+          <!-- cookies section, no tracking on this demo site -->
+          <h2>4. Cookies</h2>
+          <p>
+            This demonstration site does not set any tracking or analytics cookies.
+            A real deployment would include a full cookie consent banner and list all
+            cookies used (session cookies, analytics, etc.).
+          </p>
+
+          <h2>5. Data Retention</h2>
+          <p>
+            Booking records would typically be retained for 12 months and then securely
+            deleted. Contact form submissions would be deleted once resolved.
+          </p>
+
+          <!-- user rights under UK GDPR -->
+          <h2>6. Your Rights</h2>
+          <p>Under UK GDPR, you have the right to:</p>
+          <ul>
+            <li>Access the personal data we hold about you</li>
+            <li>Request correction of inaccurate data</li>
+            <li>Request deletion of your data (the "right to be forgotten")</li>
+            <li>Object to or restrict processing in certain circumstances</li>
+            <li>Lodge a complaint with the ICO (ico.org.uk)</li>
+          </ul>
+
+          <h2>7. Contact the Data Controller</h2>
+          <p>
+            To exercise any of the above rights, or for any privacy-related query,
+            please contact us at:
+          </p>
+          <p>
+            <strong style="color:var(--white)">Email:</strong>
+            <a href="mailto:info@pulsevr.co.uk" style="color:var(--teal)">info@pulsevr.co.uk</a><br>
+            <strong style="color:var(--white)">Post:</strong>
+            60 great ducie St, Cheetham Hill, Manchester, M3 1LT
+          </p>
+
+          <!-- standard bit at the end about future policy changes -->
+          <h2>8. Changes to This Policy</h2>
+          <p>
+            We may update this policy from time to time. Any changes will be posted on
+            this page with a revised "Last updated" date.
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <!-- 4 column footer -->
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">PULSE VR</div>
+          <p class="footer__about">Manchester's premier virtual reality gaming centre. 50+ experiences for all ages and skill levels. Cheetham Hill, Manchester.</p>
+          <div class="soc-row" style="margin-top:14px">
+            <a href="#" class="soc" aria-label="Facebook">FB</a>
+            <a href="#" class="soc" aria-label="Instagram">IG</a>
+            <a href="#" class="soc" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-heading">Navigate</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Game Library</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-heading">Info</div>
+          <ul class="footer__links">
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <!-- contact details column -->
+        <div>
+          <div class="footer__col-heading">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:07000000000">0700 000 0000</a></li>
+            <li><a href="mailto:info@pulsevr.co.uk">info@pulsevr.co.uk</a></li>
+            <li><a>60 great ducie St</a></li>
+            <li><a>Cheetham Hill, Manchester, M3 1LT</a></li>
+            <li><a>Mon–Sun 00:00–00:00</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Pulse VR Manchester. All rights reserved.</span>
+        <span>BTEC Level 3 Unit 15 — Ibrahim Abid</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- just main.js here, no page-specific script needed -->
+  <script src="js/main.js"></script>
+</body>
+</html>

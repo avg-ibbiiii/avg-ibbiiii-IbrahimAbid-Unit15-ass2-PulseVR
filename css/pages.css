@@ -1,0 +1,310 @@
+/* =============================================================
+   PULSE VR — pages.css
+   Shared styles for the inner pages:
+   About (about.html), Contact (contact.html), and
+   Privacy Policy (privacy.html).
+   Also includes the standard page header used on these pages.
+   ============================================================= */
+
+
+/* ---------------------------------------------------------------
+   STANDARD INNER PAGE HEADER
+   Used on all non-home pages as an intro block.
+   --------------------------------------------------------------- */
+.page-header {
+  padding: 54px 0 34px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header__title {
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.page-header__sub {
+  font-size: 0.95rem;
+  color: var(--grey);
+}
+
+
+/* ---------------------------------------------------------------
+   ABOUT PAGE
+   --------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-bottom: 13px;
+}
+
+.about-text p {
+  color: var(--grey);
+  line-height: 1.8;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.about-text .about-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* Visual placeholder box on the right */
+.about-visual {
+  height: 290px;
+  background: linear-gradient(145deg, var(--bg2), var(--card));
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  position: relative;
+  overflow: hidden;
+}
+.about-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(155, 89, 182, 0.08), transparent 70%);
+}
+.about-visual__icon {
+  font-size: 3.6rem;
+  z-index: 1;
+  filter: drop-shadow(0 0 20px rgba(155, 89, 182, 0.65));
+}
+.about-visual__label {
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  z-index: 1;
+}
+
+/* Section sub-heading within about */
+.about-subheading {
+  font-family: var(--font-head);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2px;
+  margin-top: 70px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.about-subheading-note {
+  color: var(--grey);
+  margin-bottom: 28px;
+  font-size: 0.9rem;
+}
+
+/* Team card */
+.team-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  text-align: center;
+  max-width: 320px;
+}
+.team-card__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 11px;
+}
+.team-card__name {
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+.team-card__role {
+  font-size: 0.7rem;
+  color: var(--purple);
+  font-family: var(--font-sub);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.team-card__bio {
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+
+
+/* ---------------------------------------------------------------
+   CONTACT PAGE
+   --------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-col-heading {
+  font-family: var(--font-head);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* Contact info item row (icon + text) */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.contact-item__icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(155, 89, 182, 0.1);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.contact-item__heading {
+  font-family: var(--font-sub);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.contact-item__value {
+  font-size: 0.88rem;
+  color: var(--white);
+  line-height: 1.5;
+}
+
+.contact-item__note {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Map placeholder */
+.map-placeholder {
+  width: 100%;
+  height: 190px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Contact form success state */
+#cf-success {
+  display: none;
+  text-align: center;
+  padding: 40px 16px;
+}
+
+
+/* ---------------------------------------------------------------
+   PRIVACY POLICY PAGE
+   --------------------------------------------------------------- */
+.privacy-body {
+  max-width: 760px;
+}
+
+.privacy-body h2 {
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin: 24px 0 8px;
+}
+
+.privacy-body p {
+  font-size: 0.86rem;
+  color: var(--grey);
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.privacy-body ul {
+  padding-left: 17px;
+  margin-bottom: 10px;
+}
+
+.privacy-body ul li {
+  font-size: 0.86rem;
+  color: var(--grey);
+  line-height: 1.8;
+}
+
+/* Demo site info banner */
+.demo-notice {
+  background: rgba(26, 188, 156, 0.07);
+  border: 1px solid rgba(26, 188, 156, 0.28);
+  border-radius: 5px;
+  padding: 10px 13px;
+  margin-bottom: 20px;
+  font-size: 0.84rem;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* ---------------------------------------------------------------
+   RESPONSIVE — PAGES
+   --------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .about-grid   { grid-template-columns: 1fr; gap: 32px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-visual { height: 220px; }
+}
+
+@media (max-width: 767px) {
+  .page-header { padding: 32px 0 20px; }
+  .about-subheading { margin-top: 40px; }
+  .about-actions { flex-direction: column; }
+  .about-actions .btn { width: 100%; }
+  .team-card { max-width: 100%; }
+  .privacy-body { max-width: 100%; }
+}

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility | Pulse VR Manchester</title>
+  <!-- meta tags for SEO -->
+  <meta name="description" content="Pulse VR is committed to making virtual reality accessible to everyone. Find out about our accessibility features and inclusive design.">
+  <meta name="keywords" content="VR accessibility, inclusive gaming, Pulse VR accessibility, wheelchair friendly VR">
+  <meta name="author" content="Ibrahim Abid">
+
+  <!-- google fonts loaded here -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- accessibility page has its own css file separate from main -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+</head>
+<body>
+
+  <!-- custom cursor, canvas is for the particle background effect -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <!-- nav with aria-label so screen readers know what this is -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="Pulse VR — home">PULSE<span>VR</span></a>
+        <ul class="nav__links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- book now is styled differently to stand out as a CTA -->
+          <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+        </ul>
+        <!-- hamburger only shows on mobile -->
+        <button class="nav__hamburger" id="nav-hamburger"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mob-panel">
+          <span></span><span></span><span></span>
+          <span class="nav__hamburger-label">MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- dark overlay behind mobile nav when its open -->
+  <div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+  <nav class="mob-panel" id="mob-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="mob-panel__links">
+      <li><a href="index.html">Home <span class="mob-arrow">›</span></a></li>
+      <li><a href="games.html">Games <span class="mob-arrow">›</span></a></li>
+      <li><a href="booking.html">Book <span class="mob-arrow">›</span></a></li>
+      <li><a href="pricing.html">Pricing <span class="mob-arrow">›</span></a></li>
+      <li><a href="accessibility.html">Accessibility <span class="mob-arrow">›</span></a></li>
+      <li><a href="about.html">About <span class="mob-arrow">›</span></a></li>
+      <li><a href="contact.html">Contact <span class="mob-arrow">›</span></a></li>
+      <li><a href="privacy.html">Privacy Policy <span class="mob-arrow">›</span></a></li>
+    </ul>
+    <!-- socials sit at the bottom of the mobile menu -->
+    <div class="mob-panel__footer">
+      <p class="mob-panel__soc-label">Follow Us</p>
+      <div class="soc-row">
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- page banner at the top -->
+    <div class="a11y-header page-header">
+      <div class="container">
+        <h1 class="page-header__title">ACCESSIBILITY AT PULSE VR</h1>
+        <p class="page-header__sub">We believe VR should be for everyone</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+
+        <!-- short intro paragraph before the cards -->
+        <p class="a11y-intro">
+          This page covers the accessibility features on this website and what's available at
+          the physical centre. The site follows WCAG 2.1 Level AA as a minimum, with AAA
+          achieved on colour contrast.
+        </p>
+
+        <!-- each card uses aria-labelledby pointing to the h2 inside it -->
+        <div class="a11y-card" aria-labelledby="a-text-size">
+          <div class="a11y-card__title">
+            <div class="a11y-card__icon" aria-hidden="true">🔤</div>
+            <h2 id="a-text-size">Adjust Text Size</h2>
+          </div>
+          <p class="a11y-card__body">
+            Use these buttons to change the text size across the site — it scales everything
+            that uses rem units.
+          </p>
+          <!-- these call adjText() which is defined in accessibility.js -->
+          <div class="a11y-controls">
+            <button class="btn btn--primary" onclick="adjText(1)"
+                    aria-label="Increase text size">A+ Larger</button>
+            <button class="btn btn--outline" onclick="adjText(-1)"
+                    aria-label="Decrease text size">A− Smaller</button>
+            <button class="btn btn--outline" onclick="adjText(0)"
+                    aria-label="Reset text size to default">Reset</button>
+          </div>
+          <p class="a11y-card__body" style="margin-top:8px;font-size:0.74rem;color:var(--muted)">
+            Preference saved for this session.
+          </p>
+        </div>
+
+        <div class="a11y-card" aria-labelledby="a-contrast">
+          <div class="a11y-card__title">
+            <div class="a11y-card__icon" aria-hidden="true">🎨</div>
+            <h2 id="a-contrast">Colour &amp; Contrast</h2>
+          </div>
+          <p class="a11y-card__body">All text meets or exceeds WCAG 2.1 contrast standards.</p>
+          <!-- showing the actual contrast ratio visually -->
+          <div class="colour-demo">
+            <div class="colour-demo__panel">
+              <strong style="color:#fff;display:block;margin-bottom:5px">Contrast ratio: 7:1 (WCAG AAA)</strong>
+              White (#FFFFFF) on dark navy (#0D0D1A) achieves the highest accessibility rating.
+              All buttons meet the 4.5:1 AA minimum. Error and success states were tested with
+              colour blindness simulators.
+            </div>
+            <div class="colour-demo__badge">
+              <div class="colour-demo__swatch">#FFF on #0D0D1A</div>
+              <div class="colour-demo__ratio">7:1</div>
+              <div class="colour-demo__label">WCAG AAA ✓</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="a11y-card" aria-labelledby="a-keyboard">
+          <div class="a11y-card__title">
+            <div class="a11y-card__icon" aria-hidden="true">⌨️</div>
+            <h2 id="a-keyboard">Keyboard Navigation</h2>
+          </div>
+          <p class="a11y-card__body">
+            All interactive elements work with a keyboard alone. Tab moves focus,
+            Enter or Space activates links and buttons.
+          </p>
+          <!-- little visual to show how tab focus works -->
+          <div class="key-diagram" aria-label="Example: press Tab to focus the Book Now button">
+            <div>
+              <div class="keycap">TAB</div>
+              <p style="font-size:0.66rem;color:var(--muted);margin-top:4px;text-align:center">Press Tab</p>
+            </div>
+            <div class="key-arrow" aria-hidden="true">→</div>
+            <div>
+              <div class="key-focus-demo">Book Now</div>
+              <p style="font-size:0.66rem;color:var(--muted);margin-top:4px;text-align:center">Focus ring visible</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="a11y-card" aria-labelledby="a-screen-reader">
+          <div class="a11y-card__title">
+            <div class="a11y-card__icon" aria-hidden="true">🔊</div>
+            <h2 id="a-screen-reader">Screen Reader Support</h2>
+          </div>
+          <p class="a11y-card__body">
+            Every image has alt text. Semantic HTML5 landmarks (nav, main, section, footer)
+            communicate page structure. ARIA attributes are used throughout. Tested with NVDA
+            and VoiceOver.
+          </p>
+          <!-- listing out the aria attributes used across the site -->
+          <div class="aria-tags" aria-label="ARIA attributes used on this site">
+            <span class="aria-tag">alt=""</span>
+            <span class="aria-tag">aria-label</span>
+            <span class="aria-tag">aria-describedby</span>
+            <span class="aria-tag">role="navigation"</span>
+            <span class="aria-tag">aria-live="polite"</span>
+            <span class="aria-tag">aria-expanded</span>
+            <span class="aria-tag">aria-pressed</span>
+          </div>
+        </div>
+
+        <div class="a11y-card" aria-labelledby="a-motion">
+          <div class="a11y-card__title">
+            <div class="a11y-card__icon" aria-hidden="true">🎭</div>
+            <h2 id="a-motion">Reduce Motion</h2>
+          </div>
+          <p class="a11y-card__body">
+            The site automatically respects your operating system's "reduce motion" setting.
+            You can also toggle it manually here:
+          </p>
+          <!-- aria-pressed toggles between true/false when clicked -->
+          <div class="a11y-controls">
+            <button class="btn btn--outline" id="motion-btn"
+                    onclick="toggleMotion()" type="button"
+                    aria-pressed="false">Disable Animations</button>
+          </div>
+        </div>
+
+        <!-- this card is about the physical venue not the website -->
+        <div class="a11y-card" aria-labelledby="a-venue">
+          <div class="a11y-card__title">
+            <div class="a11y-card__icon" aria-hidden="true">🏢</div>
+            <h2 id="a-venue">At The Centre</h2>
+          </div>
+          <p class="a11y-card__body">
+            The physical venue is designed to be inclusive for all visitors.
+          </p>
+          <ul class="venue-list">
+            <li>Wheelchair accessible entrance and throughout the ground floor</li>
+            <li>Wide gaming bays with extra space to manoeuvre</li>
+            <li>Adapted VR headsets available at no extra charge — just ask</li>
+            <li>Staff trained in disability awareness and accessibility support</li>
+            <li>Accessible toilet on the ground floor</li>
+            <li>Quiet sessions on Sunday mornings for sensory-sensitive visitors</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <!-- 4 column footer grid -->
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">PULSE VR</div>
+          <p class="footer__about">Manchester's premier virtual reality gaming centre. 50+ experiences for all ages and skill levels. Cheetham Hill, Manchester.</p>
+          <div class="soc-row" style="margin-top:14px">
+            <a href="#" class="soc" aria-label="Facebook">FB</a>
+            <a href="#" class="soc" aria-label="Instagram">IG</a>
+            <a href="#" class="soc" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-heading">Navigate</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Game Library</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-heading">Info</div>
+          <ul class="footer__links">
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <!-- contact details column -->
+        <div>
+          <div class="footer__col-heading">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:07000000000">0700 000 0000</a></li>
+            <li><a href="mailto:info@pulsevr.co.uk">info@pulsevr.co.uk</a></li>
+            <li><a>60 great ducie St</a></li>
+            <li><a>Cheetham Hill, Manchester, M3 1LT</a></li>
+            <li><a>24/7 open like 00:00-00:00</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Pulse VR Manchester. All rights reserved.</span>
+        <span>BTEC Level 3 Unit 15 — Ibrahim Abid</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- main.js handles shared stuff like the nav, accessibility.js handles this page specifically -->
+  <script src="js/main.js"></script>
+  <script src="js/accessibility.js"></script>
+</body>
+</html>

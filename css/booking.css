@@ -1,0 +1,421 @@
+/* =============================================================
+   PULSE VR — booking.css
+   Styles for the booking page (booking.html):
+   page header, 3-step progress indicator, form card,
+   time slot grid, confirmation summary, and success screen.
+   ============================================================= */
+
+
+/* ---------------------------------------------------------------
+   BOOKING PAGE HEADER
+   --------------------------------------------------------------- */
+.book-header {
+  padding: 52px 0 30px;
+  text-align: center;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+.book-header__title {
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.book-header__sub {
+  font-size: 0.95rem;
+  color: var(--grey);
+}
+
+
+/* ---------------------------------------------------------------
+   STEP INDICATOR
+   Progress bar with numbered circles and connector lines.
+   JS adds .is-active and .is-done to manage state.
+   --------------------------------------------------------------- */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 44px;
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.step-item__circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1.5px solid #252538;
+  background: transparent;
+  color: #333;
+  transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.step-item__circle.is-active {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+  box-shadow: 0 0 18px rgba(155, 89, 182, 0.5);
+}
+.step-item__circle.is-done {
+  background: rgba(155, 89, 182, 0.1);
+  border-color: rgba(155, 89, 182, 0.35);
+  color: rgba(155, 89, 182, 0.6);
+}
+
+.step-item__label {
+  font-family: var(--font-sub);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #333;
+  transition: color 0.25s;
+}
+.step-item__label.is-active { color: var(--purple); }
+.step-item__label.is-done   { color: rgba(155, 89, 182, 0.45); }
+
+/* Horizontal connector line between steps */
+.step-line {
+  width: 88px;
+  height: 1.5px;
+  background: #1A1A2A;
+  margin-bottom: 26px;
+  flex-shrink: 0;
+  transition: background 0.25s;
+}
+.step-line.is-done { background: rgba(155, 89, 182, 0.35); }
+
+
+/* ---------------------------------------------------------------
+   BOOKING CARD (wrapper for all steps)
+   --------------------------------------------------------------- */
+.book-card {
+  background: var(--card);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 34px 38px;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Step panels — only one shown at a time */
+.book-step { display: none; }
+.book-step.is-active { display: block; }
+
+/* Step heading bar */
+.step-heading {
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(155, 89, 182, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.step-heading::before {
+  content: '//';
+  color: var(--purple);
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+}
+
+
+/* ---------------------------------------------------------------
+   FORM FIELDS
+   --------------------------------------------------------------- */
+.form-group { margin-bottom: 15px; }
+
+/* Two-column layout for side-by-side fields */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-sub);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--grey);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.form-label__opt {
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: none;
+  font-size: 0.66rem;
+  margin-left: 3px;
+}
+
+/* Shared styles for input, select, textarea */
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background: rgba(9, 9, 22, 0.8);
+  border: 1px solid rgba(155, 89, 182, 0.2);
+  border-radius: 4px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 11px 13px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  min-height: 44px;
+}
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgba(9, 9, 22, 0.8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239B59B6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  padding-right: 32px;
+}
+.form-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--muted);
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.1);
+}
+
+/* Error state on fields */
+.form-input.is-error,
+.form-select.is-error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.07);
+}
+
+/* Inline error message below a field */
+.form-error {
+  font-size: 0.76rem;
+  color: var(--red);
+  font-weight: 500;
+  margin-top: 4px;
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+.form-error.is-visible { display: flex; }
+
+
+/* ---------------------------------------------------------------
+   INFO BOX (teal notification strip)
+   --------------------------------------------------------------- */
+.info-box {
+  background: rgba(26, 188, 156, 0.07);
+  border: 1px solid rgba(26, 188, 156, 0.28);
+  border-radius: 5px;
+  padding: 10px 13px;
+  margin-bottom: 16px;
+  font-size: 0.84rem;
+  color: var(--teal);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* ---------------------------------------------------------------
+   TIME SLOT SELECTOR
+   --------------------------------------------------------------- */
+.slots-heading {
+  font-family: var(--font-sub);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--grey);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.slot-btn {
+  padding: 9px 0;
+  text-align: center;
+  border-radius: 3px;
+  font-family: var(--font-sub);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid rgba(155, 89, 182, 0.28);
+  background: rgba(155, 89, 182, 0.06);
+  color: var(--purple);
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+  min-height: 44px;
+}
+.slot-btn:hover:not([disabled]) {
+  background: rgba(155, 89, 182, 0.16);
+}
+.slot-btn.is-selected {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+  box-shadow: 0 0 12px rgba(155, 89, 182, 0.38);
+}
+.slot-btn[disabled] {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.05);
+  color: #2A2A3A;
+  font-size: 0.7rem;
+}
+
+
+/* ---------------------------------------------------------------
+   PRIVACY NOTE (small disclaimer)
+   --------------------------------------------------------------- */
+.privacy-note {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  padding: 9px 12px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 13px;
+}
+.privacy-note a { color: var(--teal); }
+.privacy-note a:hover { text-decoration: underline; }
+
+
+/* ---------------------------------------------------------------
+   CONFIRM SUMMARY (step 3)
+   --------------------------------------------------------------- */
+.confirm-box {
+  background: rgba(9, 9, 22, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.confirm-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.86rem;
+  gap: 12px;
+}
+.confirm-row:last-child { border-bottom: none; }
+.confirm-row__label { color: var(--muted); flex-shrink: 0; }
+.confirm-row__value { color: var(--white); font-weight: 600; text-align: right; word-break: break-word; }
+.confirm-row__value--total { color: var(--teal); }
+
+
+/* ---------------------------------------------------------------
+   STEP NAVIGATION (back / next button row)
+   --------------------------------------------------------------- */
+.step-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.step-nav .btn--outline { flex: 1; min-width: 100px; }
+.step-nav .btn--primary,
+.step-nav .btn--teal    { flex: 2; min-width: 170px; }
+
+
+/* ---------------------------------------------------------------
+   SUCCESS SCREEN
+   --------------------------------------------------------------- */
+.book-success {
+  text-align: center;
+  padding: 52px 16px;
+}
+.book-success__icon {
+  font-size: 3.6rem;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 18px rgba(26, 188, 156, 0.55));
+}
+.book-success__title {
+  font-family: var(--font-head);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.book-success__sub {
+  color: var(--grey);
+  margin-bottom: 20px;
+}
+.book-success__summary {
+  background: rgba(26, 188, 156, 0.07);
+  border: 1px solid rgba(26, 188, 156, 0.25);
+  border-radius: 7px;
+  padding: 16px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+.book-success__actions {
+  display: flex;
+  gap: 11px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+/* ---------------------------------------------------------------
+   RESPONSIVE — BOOKING
+   --------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .book-header { padding: 32px 0 20px; }
+  .book-card { padding: 20px 14px; }
+  .step-indicator { margin-bottom: 28px; }
+  .step-line { width: 36px; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .slots-grid { grid-template-columns: repeat(2, 1fr); }
+  .step-nav { flex-direction: column; }
+  .step-nav .btn--outline,
+  .step-nav .btn--primary,
+  .step-nav .btn--teal { flex: unset; width: 100%; min-width: unset; }
+  .book-success { padding: 32px 8px; }
+  .book-success__actions { flex-direction: column; }
+  .book-success__actions .btn { width: 100%; }
+}
+
+@media (max-width: 400px) {
+  .step-line { width: 18px; }
+  .step-item__circle { width: 36px; height: 36px; font-size: 0.75rem; }
+  .step-item__label { font-size: 0.58rem; }
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Session | Pulse VR Manchester</title>
+  <!-- meta tags for SEO and search -->
+  <meta name="description" content="Book your Pulse VR session in minutes. Choose your game, pick a time, and get ready for the ultimate VR experience.">
+  <meta name="keywords" content="book VR session, VR booking Manchester, virtual reality booking, Pulse VR book">
+  <meta name="author" content="Ibrahim Abid">
+
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- booking page has its own stylesheet on top of main -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+  <!-- custom cursor and particle canvas -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="Pulse VR — home">PULSE<span>VR</span></a>
+        <ul class="nav__links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- CTA button in the nav -->
+          <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+        </ul>
+        <!-- hamburger for mobile nav -->
+        <button class="nav__hamburger" id="nav-hamburger"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mob-panel">
+          <span></span><span></span><span></span>
+          <span class="nav__hamburger-label">MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- overlay dims the page when mobile nav is open -->
+  <div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+  <nav class="mob-panel" id="mob-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="mob-panel__links">
+      <li><a href="index.html">Home <span class="mob-arrow">›</span></a></li>
+      <li><a href="games.html">Games <span class="mob-arrow">›</span></a></li>
+      <li><a href="booking.html">Book <span class="mob-arrow">›</span></a></li>
+      <li><a href="pricing.html">Pricing <span class="mob-arrow">›</span></a></li>
+      <li><a href="accessibility.html">Accessibility <span class="mob-arrow">›</span></a></li>
+      <li><a href="about.html">About <span class="mob-arrow">›</span></a></li>
+      <li><a href="contact.html">Contact <span class="mob-arrow">›</span></a></li>
+      <li><a href="privacy.html">Privacy Policy <span class="mob-arrow">›</span></a></li>
+    </ul>
+    <div class="mob-panel__footer">
+      <p class="mob-panel__soc-label">Follow Us</p>
+      <div class="soc-row">
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- page banner -->
+    <div class="book-header">
+      <div class="container">
+        <h1 class="book-header__title">BOOK YOUR SESSION</h1>
+        <p class="book-header__sub">Three quick steps and you're done</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+
+        <!-- progress bar showing which step the user is on, goes from 1 to 3 -->
+        <div class="step-indicator" id="step-indicator"
+             role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"
+             aria-label="Booking progress, step 1 of 3">
+          <div class="step-item">
+            <div class="step-item__circle is-active" id="sc1">1</div>
+            <div class="step-item__label  is-active" id="sl1">Choose</div>
+          </div>
+          <div class="step-line" id="sln1"></div>
+          <div class="step-item">
+            <div class="step-item__circle" id="sc2">2</div>
+            <div class="step-item__label"  id="sl2">Your Details</div>
+          </div>
+          <div class="step-line" id="sln2"></div>
+          <div class="step-item">
+            <div class="step-item__circle" id="sc3">3</div>
+            <div class="step-item__label"  id="sl3">Confirm</div>
+          </div>
+        </div>
+
+        <div class="book-card">
+
+          <!-- step 1 is active by default, the others are hidden until you move forward -->
+          <div class="book-step is-active" id="bs1">
+            <div class="step-heading">STEP 1 — CHOOSE YOUR SESSION</div>
+
+            <!-- game and player count side by side -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="b-game">Select Game</label>
+                <select class="form-select" id="b-game" required aria-required="true"
+                        aria-describedby="e-game">
+                  <option value="">Choose a game...</option>
+                  <option>Space Raiders</option>
+                  <option>Dead Zone VR</option>
+                  <option>Turbo Drive</option>
+                  <option>Fantasy Quest</option>
+                  <option>Ocean Deep</option>
+                  <option>Time Breach</option>
+                  <option>Jungle Strike</option>
+                  <option>The Haunt</option>
+                  <option>Arctic Expedition</option>
+                  <option>Gravity GP</option>
+                  <option>Dragon Realm</option>
+                  <option>Stadium Rush</option>
+                </select>
+                <!-- error message shows here if they try to continue without picking -->
+                <span class="form-error" id="e-game" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="b-pl">Players</label>
+                <select class="form-select" id="b-pl" aria-label="Number of players">
+                  <option value="1">1 player</option>
+                  <option value="2" selected>2 players</option>
+                  <option value="3">3 players</option>
+                  <option value="4">4 players</option>
+                  <option value="5">5 players</option>
+                  <option value="6">6 players</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- date and duration side by side -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="b-date">Date</label>
+                <input type="date" class="form-input" id="b-date" required
+                       aria-required="true" aria-describedby="e-date">
+                <span class="form-error" id="e-date" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="b-dur">Duration</label>
+                <select class="form-select" id="b-dur" aria-label="Session duration">
+                  <option>45 minutes</option>
+                  <option>60 minutes</option>
+                  <option>90 minutes</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- time slot buttons, 12:00 is disabled as its full -->
+            <div class="form-group">
+              <div class="slots-heading" id="slots-label">Available Times</div>
+              <div class="slots-grid" id="slots-group"
+                   role="group" aria-labelledby="slots-label">
+                <button class="slot-btn" onclick="pickTime(this)" type="button"
+                        aria-pressed="false">10:00</button>
+                <button class="slot-btn" onclick="pickTime(this)" type="button"
+                        aria-pressed="false">11:00</button>
+                <button class="slot-btn" disabled
+                        aria-label="12:00 — fully booked">12:00 FULL</button>
+                <button class="slot-btn" onclick="pickTime(this)" type="button"
+                        aria-pressed="false">13:00</button>
+                <button class="slot-btn" onclick="pickTime(this)" type="button"
+                        aria-pressed="false">14:00</button>
+                <button class="slot-btn" onclick="pickTime(this)" type="button"
+                        aria-pressed="false">15:00</button>
+                <button class="slot-btn" onclick="pickTime(this)" type="button"
+                        aria-pressed="false">16:00</button>
+                <button class="slot-btn" onclick="pickTime(this)" type="button"
+                        aria-pressed="false">17:00</button>
+              </div>
+              <span class="form-error" id="e-time" role="alert">⚠ Please select a time slot</span>
+            </div>
+
+            <button class="btn btn--primary btn--full" onclick="s1next()"
+                    style="margin-top:6px" type="button">
+              NEXT STEP →
+            </button>
+          </div>
+
+          <!-- step 2, personal details, hidden until step 1 is done -->
+          <div class="book-step" id="bs2">
+            <div class="step-heading">STEP 2 — YOUR DETAILS</div>
+
+            <div class="info-box" role="note">
+              <span aria-hidden="true">🔒</span>
+              No account needed — booking as a guest is fine.
+            </div>
+
+            <!-- first and last name side by side -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="b-fn">First Name</label>
+                <input type="text" class="form-input" id="b-fn"
+                       placeholder="First name" autocomplete="given-name"
+                       aria-required="true" aria-describedby="e-fn">
+                <span class="form-error" id="e-fn" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="b-ln">Last Name</label>
+                <input type="text" class="form-input" id="b-ln"
+                       placeholder="Last name" autocomplete="family-name"
+                       aria-required="true" aria-describedby="e-ln">
+                <span class="form-error" id="e-ln" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="b-em">Email Address</label>
+              <input type="email" class="form-input" id="b-em"
+                     placeholder="your@email.com" autocomplete="email"
+                     aria-required="true" aria-describedby="e-em">
+              <span class="form-error" id="e-em" role="alert"></span>
+            </div>
+
+            <!-- phone is optional so i labelled it -->
+            <div class="form-group">
+              <label class="form-label" for="b-ph">
+                Phone <span class="form-label__opt">(optional)</span>
+              </label>
+              <input type="tel" class="form-input" id="b-ph"
+                     placeholder="07700 900000" autocomplete="tel">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="b-sp">
+                Special Requirements <span class="form-label__opt">(optional)</span>
+              </label>
+              <textarea class="form-textarea" id="b-sp"
+                        placeholder="Accessibility needs, anything else we should know..."></textarea>
+            </div>
+
+            <!-- privacy note before they move on -->
+            <div class="privacy-note" role="note">
+              🔒 Your details are only used for your booking confirmation.
+              See <a href="privacy.html">Privacy Policy</a>.
+            </div>
+
+            <div class="step-nav">
+              <button class="btn btn--outline" onclick="goStep(1)" type="button">← Back</button>
+              <button class="btn btn--primary" onclick="s2next()" type="button">NEXT STEP →</button>
+            </div>
+          </div>
+
+          <!-- step 3, summary of everything before they confirm -->
+          <div class="book-step" id="bs3">
+            <div class="step-heading">STEP 3 — CONFIRM</div>
+
+            <!-- the values here get filled in by booking.js when you reach this step -->
+            <div class="confirm-box" role="region" aria-label="Booking summary">
+              <div class="confirm-row">
+                <span class="confirm-row__label">Game</span>
+                <span class="confirm-row__value" id="c-game">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-row__label">Players</span>
+                <span class="confirm-row__value" id="c-pl">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-row__label">Date</span>
+                <span class="confirm-row__value" id="c-date">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-row__label">Time</span>
+                <span class="confirm-row__value" id="c-time">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-row__label">Duration</span>
+                <span class="confirm-row__value" id="c-dur">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-row__label">Name</span>
+                <span class="confirm-row__value" id="c-name">—</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-row__label">Email</span>
+                <span class="confirm-row__value" id="c-email">—</span>
+              </div>
+              <!-- total price is calculated and injected by the js -->
+              <div class="confirm-row">
+                <span class="confirm-row__label">Total</span>
+                <span class="confirm-row__value confirm-row__value--total" id="c-price">—</span>
+              </div>
+            </div>
+
+            <div class="info-box" role="note">
+              <span aria-hidden="true">📧</span>
+              Confirmation email sent to your address on booking.
+            </div>
+
+            <div class="step-nav">
+              <button class="btn btn--outline" onclick="goStep(2)" type="button">← Back</button>
+              <button class="btn btn--teal" onclick="confirmBook()" type="button">✓ CONFIRM BOOKING</button>
+            </div>
+          </div>
+
+          <!-- success screen, only shows after confirmBook() runs -->
+          <div class="book-step book-success" id="bs-ok">
+            <div class="book-success__icon" aria-hidden="true">✅</div>
+            <h2 class="book-success__title">BOOKING CONFIRMED!</h2>
+            <p class="book-success__sub">Check your email for the full confirmation details.</p>
+            <div class="book-success__summary" role="region" aria-label="Booking confirmation summary">
+              <p id="ok-summary" style="font-size:0.86rem;color:var(--teal);line-height:1.9"></p>
+            </div>
+            <div class="book-success__actions">
+              <a href="index.html" class="btn btn--primary">Back to Home</a>
+              <button class="btn btn--outline" onclick="resetBook()" type="button">Book Another</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <!-- 4 column footer layout -->
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">PULSE VR</div>
+          <p class="footer__about">Manchester's premier virtual reality gaming centre. 50+ experiences for all ages and skill levels. Cheetham Hill, Manchester.</p>
+          <div class="soc-row" style="margin-top:14px">
+            <a href="#" class="soc" aria-label="Facebook">FB</a>
+            <a href="#" class="soc" aria-label="Instagram">IG</a>
+            <a href="#" class="soc" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-heading">Navigate</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Game Library</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-heading">Info</div>
+          <ul class="footer__links">
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <!-- address and contact info -->
+        <div>
+          <div class="footer__col-heading">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:07000000000">0700 000 0000</a></li>
+            <li><a href="mailto:info@pulsevr.co.uk">info@pulsevr.co.uk</a></li>
+            <li><a>60 great ducie St</a></li>
+            <li><a>Cheetham Hill, Manchester, M3 1LT</a></li>
+            <li><a>24/7 open like 00:00-00:00</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Pulse VR Manchester. All rights reserved.</span>
+        <span>BTEC Level 3 Unit 15 — Ibrahim Abid</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- booking.js handles all the step logic, validation and the summary on step 3 -->
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

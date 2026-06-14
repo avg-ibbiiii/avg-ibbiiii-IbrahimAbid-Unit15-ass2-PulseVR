@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse VR | Manchester VR Gaming Centre</title>
+  <!-- meta description shows up in google search results -->
+  <meta name="description" content="Experience the future of gaming at Pulse VR, Manchester's premier virtual reality gaming centre. Book your session today.">
+  <meta name="keywords" content="VR gaming Manchester, virtual reality centre, book VR session, Pulse VR">
+  <meta name="author" content="Ibrahim Abid">
+
+  <!-- google fonts, preconnect speeds up the load a bit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- home.css is for homepage-specific styles on top of the global ones -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- custom cursor elements -->
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+
+  <!-- particle canvas sits behind everything -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo" aria-label="Pulse VR — home">PULSE<span>VR</span></a>
+
+        <ul class="nav__links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- this one is styled as a button to stand out -->
+          <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+        </ul>
+
+        <!-- hamburger for mobile, js toggles aria-expanded -->
+        <button class="nav__hamburger" id="nav-hamburger"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mob-panel">
+          <span></span><span></span><span></span>
+          <span class="nav__hamburger-label">MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- overlay that goes behind the mobile nav panel -->
+  <div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+  <nav class="mob-panel" id="mob-panel"
+       role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="mob-panel__links">
+      <li><a href="index.html">Home <span class="mob-arrow">›</span></a></li>
+      <li><a href="games.html">Games <span class="mob-arrow">›</span></a></li>
+      <li><a href="booking.html">Book <span class="mob-arrow">›</span></a></li>
+      <li><a href="pricing.html">Pricing <span class="mob-arrow">›</span></a></li>
+      <li><a href="accessibility.html">Accessibility <span class="mob-arrow">›</span></a></li>
+      <li><a href="about.html">About <span class="mob-arrow">›</span></a></li>
+      <li><a href="contact.html">Contact <span class="mob-arrow">›</span></a></li>
+      <li><a href="privacy.html">Privacy Policy <span class="mob-arrow">›</span></a></li>
+    </ul>
+    <!-- social links at the bottom of the slide-out menu -->
+    <div class="mob-panel__footer">
+      <p class="mob-panel__soc-label">Follow Us</p>
+      <div class="soc-row">
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TT</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- hero section, the big banner at the top of the homepage -->
+    <section class="hero" aria-label="Welcome to Pulse VR">
+      <div class="hero__inner">
+        <div class="hero__content">
+          <div class="hero__tag">
+            <div class="hero__tag-dot" aria-hidden="true"></div>
+            Manchester's #1 VR Experience
+          </div>
+
+          <h1 class="hero__title">
+            STEP INTO<br>
+            ANOTHER<br>
+            <span class="highlight">WORLD</span>
+          </h1>
+
+          <p class="hero__sub">
+            Manchester's premier virtual reality gaming centre. Over 50 games for
+            all skill levels — complete beginners to VR veterans, all welcome.
+          </p>
+
+          <!-- two main CTA buttons -->
+          <div class="hero__cta">
+            <a href="booking.html" class="btn btn--primary" aria-label="Book a VR session">BOOK NOW</a>
+            <a href="games.html"   class="btn btn--outline" aria-label="View all games">VIEW GAMES</a>
+          </div>
+
+          <!-- quick stats row under the buttons -->
+          <div class="hero__stats" aria-label="Pulse VR at a glance">
+            <div>
+              <div class="stat__value">50+</div>
+              <div class="stat__label">VR Experiences</div>
+            </div>
+            <div>
+              <div class="stat__value">4.9★</div>
+              <div class="stat__label">Average Rating</div>
+            </div>
+            <div>
+              <div class="stat__value">10K+</div>
+              <div class="stat__label">Happy Visitors</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- animated visual on the right side of the hero -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__ring"></div>
+          <div class="hero__ring"></div>
+          <div class="hero__ring"></div>
+          <div class="hero__vr-icon">🥽</div>
+          <div class="hero__vr-label">VR EXPERIENCE</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- featured games section, just shows 3 of the most popular -->
+    <section class="section section--dark" aria-labelledby="feat-heading">
+      <div class="container">
+        <h2 class="section-title reveal" id="feat-heading">FEATURED EXPERIENCES</h2>
+        <p class="section-sub reveal">Our most popular VR adventures right now</p>
+
+        <div class="featured-grid">
+
+          <!-- reveal class triggers the scroll animation in main.js -->
+          <article class="game-card reveal">
+            <div class="card__image" style="background:linear-gradient(135deg,#04082A,#0E2060)" aria-label="Space Raiders game image">
+              🚀
+              <span class="card__genre-badge" style="background:rgba(52,152,219,.9);color:#fff">Sci-Fi</span>
+              <span class="card__age-badge">12+</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Space Raiders</h3>
+              <p class="card__desc">Battle alien invaders across five galaxies. Intense multiplayer — up to 6 players.</p>
+              <a href="booking.html?game=Space+Raiders" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <!-- slight delay so the cards animate in one by one -->
+          <article class="game-card reveal" style="transition-delay:0.08s">
+            <div class="card__image" style="background:linear-gradient(135deg,#1A0303,#500A0A)" aria-label="Dead Zone VR game image">
+              💀
+              <span class="card__genre-badge" style="background:rgba(192,57,43,.9);color:#fff">Horror</span>
+              <span class="card__age-badge">16+</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Dead Zone VR</h3>
+              <p class="card__desc">Survive the night in an abandoned hospital. Not for the faint-hearted.</p>
+              <a href="booking.html?game=Dead+Zone+VR" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+          <article class="game-card reveal" style="transition-delay:0.16s">
+            <div class="card__image" style="background:linear-gradient(135deg,#2A1000,#703000)" aria-label="Turbo Drive game image">
+              🏎️
+              <span class="card__genre-badge" style="background:rgba(230,126,34,.9);color:#fff">Racing</span>
+              <span class="card__age-badge">All Ages</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Turbo Drive</h3>
+              <p class="card__desc">High-speed racing across futuristic tracks. Perfect for groups.</p>
+              <a href="booking.html?game=Turbo+Drive" class="btn btn--primary btn--full">Book Now</a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="featured__view-all reveal">
+          <a href="games.html" class="btn btn--outline">View All 12 Games →</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- why choose us section, 6 selling point cards -->
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <h2 class="section-title reveal" id="why-heading">WHY PULSE VR?</h2>
+        <p class="section-sub reveal">The best VR gaming experience in Manchester</p>
+
+        <div class="why-grid">
+          <div class="why-card reveal">
+            <span class="why-card__icon" aria-hidden="true">🥽</span>
+            <h3 class="why-card__title">50+ VR Experiences</h3>
+            <p class="why-card__desc">Action, horror, racing, adventure and more — something for every taste.</p>
+          </div>
+          <div class="why-card reveal" style="transition-delay:0.06s">
+            <span class="why-card__icon" aria-hidden="true">🏆</span>
+            <h3 class="why-card__title">Premium Equipment</h3>
+            <p class="why-card__desc">State-of-the-art headsets sanitised and set up by the team before every session.</p>
+          </div>
+          <div class="why-card reveal" style="transition-delay:0.12s">
+            <span class="why-card__icon" aria-hidden="true">⭐</span>
+            <h3 class="why-card__title">All Ages Welcome</h3>
+            <p class="why-card__desc">From total beginners to VR veterans. Family sessions, birthdays and corporate events welcome.</p>
+          </div>
+          <div class="why-card reveal" style="transition-delay:0.18s">
+            <span class="why-card__icon" aria-hidden="true">📍</span>
+            <h3 class="why-card__title">Central Manchester</h3>
+            <p class="why-card__desc">Based at Cheetham Hill — easy by tram, bus or car with parking nearby.</p>
+          </div>
+          <div class="why-card reveal" style="transition-delay:0.24s">
+            <span class="why-card__icon" aria-hidden="true">♿</span>
+            <h3 class="why-card__title">Fully Accessible</h3>
+            <p class="why-card__desc">Wheelchair accessible, adapted headsets available, staff trained in accessibility support.</p>
+          </div>
+          <!-- last card, staggered delay keeps the animation smooth -->
+          <div class="why-card reveal" style="transition-delay:0.30s">
+            <span class="why-card__icon" aria-hidden="true">💳</span>
+            <h3 class="why-card__title">Flexible Pricing</h3>
+            <p class="why-card__desc">Sessions from £14 per person. Monthly membership plans. Group discounts for 4+.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- reviews section, 3 testimonial cards -->
+    <section class="section section--dark" aria-labelledby="reviews-heading">
+      <div class="container">
+        <h2 class="section-title reveal" id="reviews-heading">WHAT PEOPLE SAY</h2>
+        <p class="section-sub reveal">Real feedback from real visitors</p>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div class="testimonial__stars" aria-label="5 stars">★★★★★</div>
+            <p class="testimonial__text">"Absolutely incredible. Space Raiders had us screaming and laughing at the same time. Already booked our next session."</p>
+            <div class="testimonial__author">SARAH T. — Group Session</div>
+          </article>
+          <article class="testimonial-card reveal" style="transition-delay:0.08s">
+            <div class="testimonial__stars" aria-label="5 stars">★★★★★</div>
+            <p class="testimonial__text">"Came for my birthday with 6 friends. Staff were brilliant, equipment was spotless, Dead Zone VR was genuinely terrifying."</p>
+            <div class="testimonial__author">MARCUS L. — Birthday Party</div>
+          </article>
+          <article class="testimonial-card reveal" style="transition-delay:0.16s">
+            <div class="testimonial__stars" aria-label="5 stars">★★★★★</div>
+            <p class="testimonial__text">"My son uses a wheelchair and I was worried it would be difficult. The staff made sure he could enjoy every minute."</p>
+            <div class="testimonial__author">RACHEL M. — Family Session</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- final CTA banner at the bottom before the footer -->
+    <section class="section" aria-label="Book your session">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2 class="cta-banner__title">READY TO STEP IN?</h2>
+          <p class="cta-banner__sub">Book your session in under 3 minutes. No account needed. Instant confirmation by email.</p>
+          <div class="cta-banner__actions">
+            <a href="booking.html" class="btn btn--primary">BOOK NOW — FROM £14</a>
+            <a href="pricing.html" class="btn btn--outline">VIEW PRICING</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <!-- 4 column footer grid -->
+      <div class="footer__grid">
+
+        <div>
+          <div class="footer__logo">PULSE VR</div>
+          <p class="footer__about">Manchester's premier virtual reality gaming centre. 50+ experiences for all ages and skill levels. Cheetham Hill, Manchester.</p>
+          <div class="soc-row" style="margin-top:14px" aria-label="Social media links">
+            <a href="#" class="soc" aria-label="Facebook">FB</a>
+            <a href="#" class="soc" aria-label="Instagram">IG</a>
+            <a href="#" class="soc" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer__col-heading">Navigate</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Game Library</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-heading">Info</div>
+          <ul class="footer__links">
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- address and contact details -->
+        <div>
+          <div class="footer__col-heading">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:07000000000">0700 000 0000</a></li>
+            <li><a href="mailto:info@pulsevr.co.uk">info@pulsevr.co.uk</a></li>
+            <li><a>60 great ducie St</a></li>
+            <li><a>Cheetham Hill, Manchester, M3 1LT</a></li>
+            <li><a>Mon–Sun 00:00–00:00</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Pulse VR Manchester. All rights reserved.</span>
+        <span>BTEC Level 3 Unit 15 — Ibrahim Abid</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- back to top button, appears after scrolling down a bit -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- homepage only needs main.js, no extra page script needed -->
+  <script src="js/main.js"></script>
+</body>
+</html>
